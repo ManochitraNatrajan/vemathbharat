@@ -4,6 +4,7 @@
   "description": "Root configuration to run frontend and backend simultaneously",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "cd frontend && npm run build",
     "start": "npm i && concurrently \"npm run server\" \"npm run client\"",
     "server": "cd backend && npm start",
     "client": "cd frontend && npm run dev",
