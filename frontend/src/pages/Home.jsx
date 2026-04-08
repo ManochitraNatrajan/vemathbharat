@@ -127,7 +127,7 @@ export default function Home() {
                 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={fadeIn}
                 className="lg:w-1/2 space-y-8"
               >
-                <h2 className="text-4xl md:text-5xl font-extrabold text-violet-600 leading-tight">
+                <h2 className="text-4xl md:text-5xl font-extrabold text-purple-900 leading-tight">
                   We're Here To Assist You With Exploring Protection
                 </h2>
                 <p className="text-xl md:text-2xl text-brand-blue font-medium leading-relaxed">

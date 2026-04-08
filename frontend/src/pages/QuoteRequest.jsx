@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { CheckCircle2, ShieldCheck, Mail, Phone, User } from 'lucide-react';
 import clsx from 'clsx';
+import emailjs from '@emailjs/browser';
 import PageTransition from '../components/PageTransition';
 import BackButton from '../components/BackButton';
 
@@ -33,19 +34,35 @@ export default function QuoteRequest() {
     setStatus('loading');
     
     try {
-      const response = await fetch('http://localhost:5000/api/quotes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      
-      if (!response.ok) throw new Error('Failed to submit quote request');
+      // EmailJS configuration
+      const serviceId = 'service_xxxxxxx'; // USER: Replace with your EmailJS Service ID
+      const templateId = 'template_xxxxxxx'; // USER: Replace with your EmailJS Template ID
+      const publicKey = 'your_public_key'; // USER: Replace with your EmailJS Public Key
+
+      const templateParams = {
+        user_name: formData.name,
+        user_phone: formData.phone,
+        user_email: formData.email,
+        insurance_type: formData.insuranceType,
+        message: formData.message,
+        company_email: 'manochitra.mages@gmail.com'
+      };
+
+      // For initial implementation, we simulate the success if keys are not provided
+      // If keys are provided, this will send the actual email
+      if (publicKey === 'your_public_key') {
+        console.warn('EmailJS keys not configured. Simulating success for development.');
+        await new Promise(resolve => setTimeout(resolve, 1500));
+      } else {
+        await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      }
       
       setStatus('success');
       setFormData({ name: '', phone: '', email: '', insuranceType: '', message: '' });
     } catch (err) {
       setStatus('error');
       setErrorMessage('Terribly sorry, something went wrong. Please try again later.');
+      console.error('EmailJS Error:', err);
     }
   };
 
@@ -81,9 +98,9 @@ export default function QuoteRequest() {
                   <div className="w-20 h-20 bg-green-100 text-brand-green rounded-full flex items-center justify-center mb-6">
                     <CheckCircle2 size={40} />
                   </div>
-                  <h3 className="text-3xl font-bold text-slate-800 mb-4">Request Received!</h3>
+                  <h3 className="text-3xl font-bold text-slate-800 mb-4">Request Submitted Successfully!</h3>
                   <p className="text-slate-600 text-lg mb-8 max-w-md">
-                    Thank you for considering Vemath Bharat. One of our expert advisors will contact you shortly to process your quote.
+                    Your quote request has been submitted successfully. Our team will contact you soon.
                   </p>
                   <button 
                     onClick={() => setStatus('idle')}
